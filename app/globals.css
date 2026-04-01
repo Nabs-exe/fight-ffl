@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-brand-dark: #1e293b;
+    --color-brand-darker: #0f172a;
+    --color-accent-blue: #1a56db;
+    --color-accent-amber: #f59e0b;
+    --color-arena-bg: #0b1120;
+    --color-arena-surface: #1e293b;
+    --color-arena-border: #334155;
+    --color-arena-text: #e2e8f0;
+    --color-arena-muted: #94a3b8;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-arena-bg text-arena-text font-body;
+    min-height: 100vh;
+  }
+
+  /* Custom scrollbar for the dark theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-arena-bg;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-arena-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-arena-muted;
+  }
+
+  /* Selection color */
+  ::selection {
+    background-color: rgba(26, 86, 219, 0.4);
+    color: #e2e8f0;
+  }
+}
+
+@layer components {
+  /* Card component */
+  .card {
+    @apply bg-arena-surface border border-arena-border rounded-xl p-6;
+  }
+
+  .card-hover {
+    @apply card transition-all duration-200 hover:border-accent-blue hover:shadow-glow-sm;
+  }
+
+  /* Button variants */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3
+           bg-accent-blue text-white font-semibold rounded-lg
+           transition-all duration-200
+           hover:bg-brand-blue-light hover:shadow-glow
+           active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3
+           bg-arena-surface text-arena-text font-semibold rounded-lg
+           border border-arena-border
+           transition-all duration-200
+           hover:border-accent-blue hover:text-white
+           active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-warning {
+    @apply inline-flex items-center justify-center px-6 py-3
+           bg-accent-amber text-black font-semibold rounded-lg
+           transition-all duration-200
+           hover:bg-accent-amber-light hover:shadow-glow-amber
+           active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Input styling */
+  .input-field {
+    @apply w-full px-4 py-3
+           bg-arena-bg text-arena-text
+           border border-arena-border rounded-lg
+           placeholder:text-arena-muted
+           focus:outline-none focus:ring-2 focus:ring-accent-blue focus:border-transparent
+           transition-all duration-200;
+  }
+
+  /* Badge / pill */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5
+           rounded-full text-xs font-medium;
+  }
+
+  .badge-live {
+    @apply badge bg-red-500/20 text-red-400 border border-red-500/30;
+  }
+
+  .badge-upcoming {
+    @apply badge bg-accent-blue/20 text-brand-blue-light border border-accent-blue/30;
+  }
+
+  .badge-ended {
+    @apply badge bg-arena-border/50 text-arena-muted border border-arena-border;
+  }
+
+  /* Arena / octagon themed container */
+  .arena-container {
+    @apply relative overflow-hidden rounded-2xl
+           bg-arena-gradient border border-arena-border;
+  }
+
+  /* Stats display */
+  .stat-value {
+    @apply text-3xl font-bold text-white font-heading;
+  }
+
+  .stat-label {
+    @apply text-sm text-arena-muted uppercase tracking-wider;
+  }
+
+  /* Table styling */
+  .table-header {
+    @apply text-left text-xs font-semibold text-arena-muted uppercase tracking-wider px-4 py-3;
+  }
+
+  .table-cell {
+    @apply px-4 py-3 text-sm text-arena-text border-t border-arena-border;
+  }
+}
+
+@layer utilities {
+  /* Text gradient utility */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-blue to-brand-blue-light;
+  }
+
+  .text-gradient-amber {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-amber to-accent-amber-light;
+  }
+
+  /* Truncate with ellipsis */
+  .truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Focus ring for accessibility */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-accent-blue focus:ring-offset-2 focus:ring-offset-arena-bg;
+  }
+}
